@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Builder - Create Your Own Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .builder-container {
+            display: flex;
+            min-height: 700px;
+        }
+
+        .options-panel {
+            width: 250px;
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .options-panel h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4aa0d8;
+        }
+
+        .option-group {
+            margin-bottom: 25px;
+        }
+
+        .option-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #ecf0f1;
+        }
+
+        .template-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .template {
+            background: #4aa0d8;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .template:hover {
+            background: #2c80b9;
+            transform: translateY(-3px);
+        }
+
+        .template.active {
+            background: #2c80b9;
+            box-shadow: 0 0 0 3px #ecf0f1;
+        }
+
+        .template i {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option-item label {
+            cursor: pointer;
+        }
+
+        .preview-panel {
+            flex: 1;
+            padding: 20px;
+            background: #ecf0f1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .preview-header h2 {
+            color: #2c3e50;
+        }
+
+        .preview-actions button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+
+        .preview-actions button:hover {
+            background: #1a252f;
+        }
+
+        .website-preview {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+        }
+
+        .website-header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .website-body {
+            flex: 1;
+            padding: 20px;
+            display: grid;
+            gap: 20px;
+            transition: all 0.3s;
+        }
+
+        .body-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            min-height: 100px;
+        }
+
+        .body-section[contenteditable="true"]:focus {
+            outline: 2px solid #3498db;
+            background: #fff;
+        }
+
+        .body-section h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .website-footer {
+            padding: 15px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .customization-panel {
+            width: 300px;
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .custom-option {
+            margin-bottom: 15px;
+        }
+
+        .custom-option label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .custom-option input,
+        .custom-option select,
+        .custom-option textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            background: #ecf0f1;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .color-option.active {
+            box-shadow: 0 0 0 3px white;
+            transform: scale(1.1);
+        }
+
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid #4aa0d8;
+            margin-bottom: 15px;
+        }
+
+        .tab {
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .tab.active {
+            background: #4aa0d8;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            background: #2c3e50;
+        }
+
+        /* Template-specific styles */
+        .ecommerce .website-header {
+            background: #3498db;
+            color: white;
+        }
+
+        .ecommerce .website-footer {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .business .website-header {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .business .website-footer {
+            background: #34495e;
+            color: white;
+        }
+
+        .business .body-section {
+            background: #ecf0f1;
+        }
+
+        .blog .website-header {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .blog .website-footer {
+            background: #c0392b;
+            color: white;
+        }
+
+        .portfolio .website-header {
+            background: #9b59b6;
+            color: white;
+        }
+
+        .portfolio .website-footer {
+            background: #8e44ad;
+            color: white;
+        }
+
+        .grid-1 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 .body-section:first-child {
+            grid-column: 1 / span 2;
+        }
+
+        .editable:hover {
+            outline: 2px dashed #3498db;
+        }
+
+        @media (max-width: 1000px) {
+            .builder-container {
+                flex-direction: column;
+            }
+
+            .options-panel,
+            .customization-panel {
+                width: 100%;
+            }
+
+            .website-body {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 .body-section:first-child {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Website Builder</h1>
+            <p class="subtitle">Create your own website by selecting from our templates</p>
+        </header>
+
+        <div class="builder-container">
+            <div class="options-panel">
+                <h2>Website Type</h2>
+                <div class="option-group">
+                    <h3>Select Template</h3>
+                    <div class="template-options">
+                        <div class="template active" data-template="ecommerce">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div>E-commerce</div>
+                        </div>
+                        <div class="template" data-template="business">
+                            <i class="fas fa-briefcase"></i>
+                            <div>Business</div>
+                        </div>
+                        <div class="template" data-template="blog">
+                            <i class="fas fa-blog"></i>
+                            <div>Blog</div>
+                        </div>
+                        <div class="template" data-template="portfolio">
+                            <i class="fas fa-file-alt"></i>
+                            <div>Portfolio</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h3>Header Options</h3>
+                    <div class="option-item">
+                        <input type="checkbox" id="navbar" checked>
+                        <label for="navbar">Navigation Bar</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="checkbox" id="searchbar" checked>
+                        <label for="searchbar">Search Bar</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="checkbox" id="bottomnav">
+                        <label for="bottomnav">Bottom Navigation</label>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h3>Body Layout</h3>
+                    <div class="option-item">
+                        <input type="radio" id="layout1" name="layout" value="grid-1" checked>
+                        <label for="layout1">Single Column</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="layout2" name="layout" value="grid-2">
+                        <label for="layout2">Two Columns</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="radio" id="layout3" name="layout" value="grid-3">
+                        <label for="layout3">Featured + Grid</label>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h3>Body Content</h3>
+                    <div class="option-item">
+                        <input type="checkbox" id="slider" checked>
+                        <label for="slider">Image Slider</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="checkbox" id="features" checked>
+                        <label for="features">Feature Section</label>
+                    </div>
+                    <div class="option-item">
+                        <input type="checkbox" id="testimonials">
+                        <label for="testimonials">Testimonials</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h2>Website Preview</h2>
+                    <div class="preview-actions">
+                        <button id="edit-btn">Edit Content</button>
+                        <button id="reset-btn">Reset</button>
+                        <button id="publish-btn">Publish</button>
+                    </div>
+                </div>
+
+                <div class="website-preview ecommerce grid-2">
+                    <div class="website-header">
+                        <div class="logo editable" contenteditable="false">My Store</div>
+                        <nav>
+                            <a href="#" class="editable" contenteditable="false">Home</a>
+                            <a href="#" class="editable" contenteditable="false">Products</a>
+                            <a href="#" class="editable" contenteditable="false">About</a>
+                            <a href="#" class="editable" contenteditable="false">Contact</a>
+                            <i class="fas fa-search"></i>
+                            <i class="fas fa-shopping-cart"></i>
+                        </nav>
+                    </div>
+
+                    <div class="website-body">
+                        <div class="body-section editable" contenteditable="false">
+                            <h3 class="editable" contenteditable="false">Welcome to our Store</h3>
+                            <p class="editable" contenteditable="false">Browse our collection of products and find what
+                                you need.</p>
+                            <button>Shop Now</button>
+                        </div>
+
+                        <div class="body-section editable" contenteditable="false">
+                            <h3 class="editable" contenteditable="false">Featured Products</h3>
+                            <p class="editable" contenteditable="false">Check out our latest and most popular items.</p>
+                            <div class="product-list">
+                                <div class="product editable" contenteditable="false">Product 1</div>
+                                <div class="product editable" contenteditable="false">Product 2</div>
+                                <div class="product editable" contenteditable="false">Product 3</div>
+                            </div>
+                        </div>
+
+                        <div class="body-section editable" contenteditable="false">
+                            <h3 class="editable" contenteditable="false">Special Offers</h3>
+                            <p class="editable" contenteditable="false">Don't miss our limited-time discounts and
+                                promotions.</p>
+                            <button>View Offers</button>
+                        </div>
+
+                        <div class="body-section editable" contenteditable="false">
+                            <h3 class="editable" contenteditable="false">Newsletter</h3>
+                            <p class="editable" contenteditable="false">Subscribe to get updates on new products and
+                                offers.</p>
+                            <input type="email" placeholder="Your email">
+                            <button>Subscribe</button>
+                        </div>
+                    </div>
+
+                    <div class="website-footer editable" contenteditable="false">
+                        <p class="editable" contenteditable="false">&copy; 2023 My Store. All rights reserved.</p>
+                        <div class="footer-links">
+                            <a href="#" class="editable" contenteditable="false">Privacy Policy</a> |
+                            <a href="#" class="editable" contenteditable="false">Terms of Service</a> |
+                            <a href="#" class="editable" contenteditable="false">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customization-panel">
+                <div class="tab-container">
+                    <div class="tab active" data-tab="header">Header</div>
+                    <div class="tab" data-tab="body">Body</div>
+                    <div class="tab" data-tab="footer">Footer</div>
+                    <div class="tab" data-tab="style">Style</div>
+                </div>
+
+                <div class="tab-content active" id="header-tab">
+                    <h2>Header Customization</h2>
+
+                    <div class="custom-option">
+                        <label for="website-title">Website Title</label>
+                        <input type="text" id="website-title" value="My Store">
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="nav-items">Navigation Items (comma separated)</label>
+                        <input type="text" id="nav-items" value="Home, Products, About, Contact">
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="header-content">Header Content</label>
+                        <textarea id="header-content"
+                            rows="3">Welcome to our online store. We offer the best products at the best prices.</textarea>
+                    </div>
+
+                    <div class="custom-option">
+                        <label>Show Search Bar</label>
+                        <div class="option-item">
+                            <input type="checkbox" id="header-search" checked>
+                            <label for="header-search">Enable Search</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="body-tab">
+                    <h2>Body Customization</h2>
+
+                    <div class="custom-option">
+                        <label for="body-title">Body Title</label>
+                        <input type="text" id="body-title" value="Welcome to our Store">
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="body-content">Body Content</label>
+                        <textarea id="body-content"
+                            rows="4">Browse our collection of products and find what you need.</textarea>
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="featured-items">Featured Items (comma separated)</label>
+                        <input type="text" id="featured-items" value="Product 1, Product 2, Product 3">
+                    </div>
+
+                    <div class="custom-option">
+                        <label>Body Sections</label>
+                        <div class="option-item">
+                            <input type="checkbox" id="show-products" checked>
+                            <label for="show-products">Products Section</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="show-offers" checked>
+                            <label for="show-offers">Special Offers</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="show-newsletter" checked>
+                            <label for="show-newsletter">Newsletter</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="footer-tab">
+                    <h2>Footer Customization</h2>
+
+                    <div class="custom-option">
+                        <label for="footer-text">Footer Text</label>
+                        <input type="text" id="footer-text" value="&copy; 2023 My Store. All rights reserved.">
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="footer-links">Footer Links (comma separated)</label>
+                        <input type="text" id="footer-links" value="Privacy Policy, Terms of Service, Contact Us">
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="contact-email">Contact Email</label>
+                        <input type="email" id="contact-email" value="contact@example.com">
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="social-media">Social Media Links</label>
+                        <div class="option-item">
+                            <input type="checkbox" id="show-facebook">
+                            <label for="show-facebook">Facebook</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="show-twitter">
+                            <label for="show-twitter">Twitter</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="checkbox" id="show-instagram" checked>
+                            <label for="show-instagram">Instagram</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="style-tab">
+                    <h2>Style Customization</h2>
+
+                    <div class="custom-option">
+                        <label for="primary-color">Primary Color</label>
+                        <div class="color-options">
+                            <div class="color-option active" style="background-color: #3498db;" data-color="#3498db">
+                            </div>
+                            <div class="color-option" style="background-color: #2ecc71;" data-color="#2ecc71"></div>
+                            <div class="color-option" style="background-color: #e74c3c;" data-color="#e74c3c"></div>
+                            <div class="color-option" style="background-color: #f39c12;" data-color="#f39c12"></div>
+                            <div class="color-option" style="background-color: #9b59b6;" data-color="#9b59b6"></div>
+                        </div>
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="font-family">Font Family</label>
+                        <select id="font-family">
+                            <option selected>Segoe UI</option>
+                            <option>Arial</option>
+                            <option>Georgia</option>
+                            <option>Courier New</option>
+                            <option>Verdana</option>
+                        </select>
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="font-size">Base Font Size</label>
+                        <select id="font-size">
+                            <option>Small</option>
+                            <option selected>Medium</option>
+                            <option>Large</option>
+                        </select>
+                    </div>
+
+                    <div class="custom-option">
+                        <label for="custom-css">Custom CSS</label>
+                        <textarea id="custom-css" rows="4" placeholder="Add your own CSS rules here"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Website Builder &copy; 2023 | Create your own website in minutes</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Elements
+            const preview = document.querySelector('.website-preview');
+            const templates = document.querySelectorAll('.template');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const websiteTitle = document.getElementById('website-title');
+            const footerText = document.getElementById('footer-text');
+            const fontFamily = document.getElementById('font-family');
+            const headerContent = document.getElementById('header-content');
+            const customCss = document.getElementById('custom-css');
+            const layoutOptions = document.querySelectorAll('input[name="layout"]');
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const editBtn = document.getElementById('edit-btn');
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const navItems = document.getElementById('nav-items');
+            const bodyTitle = document.getElementById('body-title');
+            const bodyContent = document.getElementById('body-content');
+            const featuredItems = document.getElementById('featured-items');
+            const footerLinks = document.getElementById('footer-links');
+
+            // Current template
+            let currentTemplate = 'ecommerce';
+            let currentColor = '#3498db';
+            let editMode = false;
+
+            // Template selection
+            templates.forEach(template => {
+                template.addEventListener('click', function () {
+                    templates.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    currentTemplate = this.dataset.template;
+                    updatePreview();
+                });
+            });
+
+            // Color selection
+            colorOptions.forEach(color => {
+                color.addEventListener('click', function () {
+                    colorOptions.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+
+                    currentColor = this.dataset.color;
+                    updatePreview();
+                });
+            });
+
+            // Layout selection
+            layoutOptions.forEach(layout => {
+                layout.addEventListener('change', function () {
+                    updatePreview();
+                });
+            });
+
+            // Checkbox changes
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function () {
+                    updatePreview();
+                });
+            });
+
+            // Tab selection
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const tabId = this.dataset.tab + '-tab';
+                    tabContents.forEach(tc => tc.classList.remove('active'));
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Toggle edit mode
+            editBtn.addEventListener('click', function () {
+                editMode = !editMode;
+                const editables = document.querySelectorAll('.editable');
+
+                editables.forEach(editable => {
+                    editable.contentEditable = editMode;
+                });
+
+                this.textContent = editMode ? 'Save Changes' : 'Edit Content';
+                this.style.backgroundColor = editMode ? '#2ecc71' : '';
+            });
+
+            // Update preview based on selections
+            function updatePreview() {
+                // Update template class
+                preview.className = 'website-preview ' + currentTemplate;
+
+                // Update website title
+                document.querySelector('.logo').textContent = websiteTitle.value;
+
+                // Update primary color
+                document.querySelector('.website-header').style.backgroundColor = currentColor;
+
+                // Update footer text
+                document.querySelector('.website-footer p').textContent = footerText.value;
+
+                // Update font family
+                document.body.style.fontFamily = fontFamily.value;
+
+                // Update layout
+                const selectedLayout = document.querySelector('input[name="layout"]:checked').value;
+                preview.classList.add(selectedLayout);
+
+                // Update navigation items
+                const navItemsArray = navItems.value.split(',').map(item => item.trim());
+                const navLinks = document.querySelectorAll('nav a');
+
+                navLinks.forEach((link, index) => {
+                    if (index < navItemsArray.length) {
+                        link.textContent = navItemsArray[index];
+                    }
+                });
+
+                // Update body content
+                document.querySelector('.body-section h3').textContent = bodyTitle.value;
+                document.querySelector('.body-section p').textContent = bodyContent.value;
+
+                // Update featured items
+                const featuredItemsArray = featuredItems.value.split(',').map(item => item.trim());
+                const productItems = document.querySelectorAll('.product');
+
+                productItems.forEach((product, index) => {
+                    if (index < featuredItemsArray.length) {
+                        product.textContent = featuredItemsArray[index];
+                    }
+                });
+
+                // Update footer links
+                const footerLinksArray = footerLinks.value.split(',').map(item => item.trim());
+                const footerLinkElements = document.querySelectorAll('.footer-links a');
+
+                footerLinkElements.forEach((link, index) => {
+                    if (index < footerLinksArray.length) {
+                        link.textContent = footerLinksArray[index];
+                    }
+                });
+
+                // Toggle elements based on checkboxes
+                const navbar = document.getElementById('navbar').checked;
+                const searchbar = document.getElementById('searchbar').checked;
+                const bottomnav = document.getElementById('bottomnav').checked;
+
+                document.querySelector('nav').style.display = navbar ? 'flex' : 'none';
+                document.querySelector('.fa-search').style.display = searchbar ? 'inline' : 'none';
+
+                // Apply custom CSS
+                try {
+                    // Remove any previously added style element
+                    const existingStyle = document.getElementById('custom-style');
+                    if (existingStyle) {
+                        existingStyle.remove();
+                    }
+
+                    // Add new style element
+                    if (customCss.value.trim() !== '') {
+                        const style = document.createElement('style');
+                        style.id = 'custom-style';
+                        style.textContent = customCss.value;
+                        document.head.appendChild(style);
+                    }
+                } catch (e) {
+                    console.error('Error applying custom CSS:', e);
+                }
+            }
+
+            // Add event listeners to inputs
+            websiteTitle.addEventListener('input', updatePreview);
+            footerText.addEventListener('input', updatePreview);
+            fontFamily.addEventListener('change', updatePreview);
+            headerContent.addEventListener('input', updatePreview);
+            customCss.addEventListener('input', updatePreview);
+            navItems.addEventListener('input', updatePreview);
+            bodyTitle.addEventListener('input', updatePreview);
+            bodyContent.addEventListener('input', updatePreview);
+            featuredItems.addEventListener('input', updatePreview);
+            footerLinks.addEventListener('input', updatePreview);
+
+            // Publish button
+            document.getElementById('publish-btn').addEventListener('click', function () {
+                alert('Your website has been published! (This is a demo)');
+
+                // Show download option in a real scenario
+                // This would generate the HTML/CSS for the website
+            });
+
+            // Reset button
+            document.getElementById('reset-btn').addEventListener('click', function () {
+                if (confirm('Are you sure you want to reset all changes?')) {
+                    websiteTitle.value = 'My Store';
+                    footerText.value = '© 2023 My Store. All rights reserved.';
+                    fontFamily.value = 'Segoe UI';
+                    headerContent.value = 'Welcome to our online store. We offer the best products at the best prices.';
+                    customCss.value = '';
+                    navItems.value = 'Home, Products, About, Contact';
+                    bodyTitle.value = 'Welcome to our Store';
+                    bodyContent.value = 'Browse our collection of products and find what you need.';
+                    featuredItems.value = 'Product 1, Product 2, Product 3';
+                    footerLinks.value = 'Privacy Policy, Terms of Service, Contact Us';
+
+                    colorOptions.forEach(c => c.classList.remove('active'));
+                    colorOptions[0].classList.add('active');
+
+                    templates.forEach(t => t.classList.remove('active'));
+                    templates[0].classList.add('active');
+
+                    document.getElementById('navbar').checked = true;
+                    document.getElementById('searchbar').checked = true;
+                    document.getElementById('bottomnav').checked = false;
+                    document.getElementById('slider').checked = true;
+                    document.getElementById('features').checked = true;
+                    document.getElementById('testimonials').checked = false;
+
+                    document.getElementById('layout1').checked = true;
+
+                    currentTemplate = 'ecommerce';
+                    currentColor = '#3498db';
+
+                    updatePreview();
+                }
+            });
+
+            // Initialize the preview
+            updatePreview();
+        });
+    </script>
+</body>
+
+</html>
